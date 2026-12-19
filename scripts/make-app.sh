@@ -8,7 +8,7 @@ cd "$root/KVMCore"
 swift build -c "$config" --product KVM
 bin=$(swift build -c "$config" --show-bin-path)/KVM
 app="$root/build/KVM.app"
-"$root/scripts/bundle.sh" "$bin" "$app" "$(cat "$root/VERSION")" "$(git rev-list --count HEAD)"
+"$root/scripts/bundle.sh" "$bin" "$app" "$(cat "$root/VERSION")" "$(( $(git rev-list --count HEAD) + 41 ))"
 # A stable identity keeps the Keychain from asking again after each rebuild.
 identity=${KVM_SIGN_IDENTITY:-$(security find-identity -v -p codesigning |
     sed -n 's/.*"\(Apple Development:[^"]*\)".*/\1/p' | head -n 1)}

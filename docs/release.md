@@ -36,7 +36,8 @@ identity. The script stops if the identity is of another type.
 ## Make a release
 
 1. Set the version in the file VERSION. The build number is the number of
-   commits, so it increases with each commit.
+   commits plus 41, so it increases with each commit. The offset is there
+   because the history was squashed into one commit on December 19, 2026.
 2. Run `swift test` in KVMCore.
 3. Commit all changes. The script stops if there are uncommitted changes.
 4. Run `scripts/release.sh`.

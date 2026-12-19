@@ -17,7 +17,9 @@ esac
 root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$root"
 version=$(cat VERSION)
-build=$(git rev-list --count HEAD)
+# The history was squashed into one commit on December 19, 2026, after build 43.
+# The offset keeps the build numbers increasing.
+build=$(( $(git rev-list --count HEAD) + 41 ))
 profile=${KVM_NOTARY_PROFILE:-kvm-notary}
 out="$root/build/release"
 name="KVM $version"
