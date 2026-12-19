@@ -1,0 +1,2 @@
+Throwaway SSH keys for unit tests only. They grant access to nothing.
+The passphrase of test-key-encrypted is "test-passphrase".
